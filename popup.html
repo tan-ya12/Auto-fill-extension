@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>AutoFill Pro</title>
+
+<style>
+:root{
+  --bg: linear-gradient(135deg, #6366f1, #8b5cf6);
+  --card: rgba(255,255,255,0.15);
+  --text: #ffffff;
+  --accent: #22c55e;
+  --radius:16px;
+}
+
+body{
+  margin:0;
+  padding:16px;
+  width:340px;
+  font-family:Inter, system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+h1{
+  font-size:18px;
+  margin:0 0 12px 0;
+  font-weight:600;
+}
+
+.card{
+  background: var(--card);
+  backdrop-filter: blur(10px);
+  border-radius: var(--radius);
+  padding:14px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+  margin-bottom:14px;
+}
+
+select, input{
+  width:100%;
+  padding:10px;
+  margin-bottom:10px;
+  border-radius:10px;
+  border:1px solid #e5e7eb;
+  font-size:14px;
+  transition:0.2s;
+}
+
+select:focus, input:focus{
+  outline:none;
+  border-color:var(--accent);
+  box-shadow:0 0 0 2px rgba(79,70,229,0.15);
+}
+
+button{
+  width:100%;
+  padding:11px;
+  border-radius:12px;
+  border:none;
+  background: var(--accent);
+  color:white;
+  font-weight:600;
+  cursor:pointer;
+  transition:0.2s;
+}
+
+button:hover{
+  transform:translateY(-2px);
+  box-shadow:0 8px 20px rgba(0,0,0,0.3);
+}
+
+button:hover{
+  transform:translateY(-1px);
+  box-shadow:0 6px 16px rgba(79,70,229,0.3);
+}
+
+.profile-title{
+  font-size:13px;
+  font-weight:600;
+  margin-bottom:6px;
+  opacity:0.7;
+}
+
+.analytics{
+  font-size:13px;
+  display:flex;
+  justify-content:space-between;
+  opacity:0.7;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🚀 AutoFill Pro</h1>
+
+<div class="card">
+  <div class="profile-title">Select Profile</div>
+  <select id="profile">
+    <option value="student">🎓 Student</option>
+    <option value="hostel">🏠 Hostel</option>
+    <option value="exam">📝 Exam</option>
+    <option value="parent">👨‍👩‍👧 Parent</option>
+  </select>
+
+  <div id="fields"></div>
+
+  <button id="saveBtn">Save Profile</button>
+</div>
+
+<div class="card">
+  <div class="analytics">
+    <span>Forms Filled</span>
+    <span id="fillCount">0</span>
+  </div>
+</div>
+
+<script src="popup.js"></script>
+
+</body>
+</html>
